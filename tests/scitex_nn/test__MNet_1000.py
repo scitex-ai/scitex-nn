@@ -24,6 +24,7 @@ if not os.environ.get("SCITEX_RUN_HEAVY"):
 # Required for this module
 pytest.importorskip("torch")
 import torch
+from _cuda import CUDA_RUNS_KERNELS
 import torch.nn as nn
 
 from scitex_nn import MNet1000, MNet_1000, MNet_config, ReshapeLayer, SwapLayer
@@ -378,7 +379,7 @@ class TestMNet1000Device:
         # Assert
         assert output.device.type == 'cpu'
 
-    @pytest.mark.skipif(not torch.cuda.is_available(), reason='CUDA not available')
+    @pytest.mark.skipif(not CUDA_RUNS_KERNELS, reason='CUDA not available')
     def test_cuda_computation_mnet_1000_behaves_correctly(self):
         """Test computation on CUDA."""
         # Arrange
@@ -389,7 +390,7 @@ class TestMNet1000Device:
         # Assert
         assert output.device.type == 'cuda'
 
-    @pytest.mark.skipif(not torch.cuda.is_available(), reason='CUDA not available')
+    @pytest.mark.skipif(not CUDA_RUNS_KERNELS, reason='CUDA not available')
     def test_multi_gpu_compatibility(self):
         """Test DataParallel compatibility."""
         # Arrange
