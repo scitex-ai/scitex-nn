@@ -20,6 +20,7 @@ pytest.importorskip("torch")
 
 import numpy as np
 import torch
+from _cuda import CUDA_RUNS_KERNELS
 import torch.nn as nn
 
 import scitex_nn
@@ -933,7 +934,7 @@ class TestResNet1D:
         # Assert
         assert output.device.type == "cpu"
 
-    @pytest.mark.skipif(not torch.cuda.is_available(), reason="CUDA not available")
+    @pytest.mark.skipif(not CUDA_RUNS_KERNELS, reason="CUDA not available")
     def test_resnet1d_device_compatibility_gpu(self):
         """Test ResNet1D on GPU if available."""
         # Arrange

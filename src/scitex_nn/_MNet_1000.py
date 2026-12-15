@@ -143,6 +143,10 @@ class ReshapeLayer(nn.Module):
 
 
 if __name__ == "__main__":
+    import scitex_logging as slogging
+
+    _out = slogging.getPlainConsole(__name__)
+
     ## Demo data
     BS, N_CHS, SEQ_LEN = 16, 270, 1000
     x = torch.rand(BS, N_CHS, SEQ_LEN).cuda()
@@ -152,7 +156,7 @@ if __name__ == "__main__":
 
     y = model(x)
     summary(model, x)
-    print(y.shape)
+    _out.emit(str(y.shape))
 
 # Backward compatibility
 MNet_1000 = MNet1000  # Deprecated: use MNet1000 instead

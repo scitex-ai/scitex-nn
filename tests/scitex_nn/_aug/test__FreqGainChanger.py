@@ -20,6 +20,7 @@ pytest.importorskip("torch")
 pytest.importorskip("julius")
 
 import torch
+from _cuda import CUDA_RUNS_KERNELS
 import torch.nn as nn
 
 from scitex_nn import FreqGainChanger
@@ -169,7 +170,7 @@ class TestFreqGainChanger:
         # Assert
         assert output.shape == (4, 32, 256)
 
-    @pytest.mark.skipif(not torch.cuda.is_available(), reason="CUDA not available")
+    @pytest.mark.skipif(not CUDA_RUNS_KERNELS, reason="CUDA not available")
     def test_forward_preserves_device_on_cuda(self, n_bands, sample_rate):
         """Test that the output stays on the input's CUDA device."""
         # Arrange
