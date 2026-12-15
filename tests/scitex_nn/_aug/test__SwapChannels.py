@@ -6,6 +6,7 @@ import random
 
 import numpy as np
 import torch
+from _cuda import CUDA_RUNS_KERNELS
 import torch.nn as nn
 
 # Import the module to test
@@ -180,7 +181,7 @@ class TestSwapChannels:
         # Assert
         assert output.device == x.device
 
-    @pytest.mark.skipif(not torch.cuda.is_available(), reason="CUDA not available")
+    @pytest.mark.skipif(not CUDA_RUNS_KERNELS, reason="CUDA not available")
     def test_device_compatibility_cuda_device(self):
         """Test layer works on CUDA."""
         # Arrange
@@ -192,7 +193,7 @@ class TestSwapChannels:
         assert output.device == x.device
         pass
 
-    @pytest.mark.skipif(not torch.cuda.is_available(), reason="CUDA not available")
+    @pytest.mark.skipif(not CUDA_RUNS_KERNELS, reason="CUDA not available")
     def test_device_compatibility_cuda_is_cuda(self):
         """Test layer works on CUDA."""
         # Arrange

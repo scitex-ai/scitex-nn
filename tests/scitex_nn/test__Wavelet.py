@@ -22,6 +22,7 @@ import tempfile
 
 import numpy as np
 import torch
+from _cuda import CUDA_RUNS_KERNELS
 import torch.nn as nn
 from scitex_math import to_even
 
@@ -405,7 +406,7 @@ class TestWavelet:
         pass
         assert not pha.is_cuda
 
-    @pytest.mark.skipif(not torch.cuda.is_available(), reason="CUDA not available")
+    @pytest.mark.skipif(not CUDA_RUNS_KERNELS, reason="CUDA not available")
     def test_device_compatibility_cuda_device(self, sample_rate):
         """Test layer works on CUDA."""
         # Arrange
@@ -419,7 +420,7 @@ class TestWavelet:
         pass
         pass
 
-    @pytest.mark.skipif(not torch.cuda.is_available(), reason="CUDA not available")
+    @pytest.mark.skipif(not CUDA_RUNS_KERNELS, reason="CUDA not available")
     def test_device_compatibility_cuda_device_v2(self, sample_rate):
         """Test layer works on CUDA."""
         # Arrange
@@ -433,7 +434,7 @@ class TestWavelet:
         pass
         pass
 
-    @pytest.mark.skipif(not torch.cuda.is_available(), reason="CUDA not available")
+    @pytest.mark.skipif(not CUDA_RUNS_KERNELS, reason="CUDA not available")
     def test_device_compatibility_cuda_is_cuda(self, sample_rate):
         """Test layer works on CUDA."""
         # Arrange
@@ -447,7 +448,7 @@ class TestWavelet:
         assert pha.is_cuda
         pass
 
-    @pytest.mark.skipif(not torch.cuda.is_available(), reason="CUDA not available")
+    @pytest.mark.skipif(not CUDA_RUNS_KERNELS, reason="CUDA not available")
     def test_device_compatibility_cuda_is_cuda_v2(self, sample_rate):
         """Test layer works on CUDA."""
         # Arrange

@@ -10,6 +10,7 @@ import pytest
 pytest.importorskip("torch")
 import numpy as np
 import torch
+from _cuda import CUDA_RUNS_KERNELS
 import torch.nn as nn
 
 from scitex_nn import PSD
@@ -429,7 +430,7 @@ class TestPSD:
         pass
         assert not torch.allclose(x.grad, torch.zeros_like(x.grad))
 
-    @pytest.mark.skipif(not torch.cuda.is_available(), reason='CUDA not available')
+    @pytest.mark.skipif(not CUDA_RUNS_KERNELS, reason='CUDA not available')
     def test_device_compatibility_psd_behaves_correctly_device(self):
         """Test operation on different devices."""
         # Arrange
@@ -442,7 +443,7 @@ class TestPSD:
         assert psd.device == x.device
         pass
 
-    @pytest.mark.skipif(not torch.cuda.is_available(), reason='CUDA not available')
+    @pytest.mark.skipif(not CUDA_RUNS_KERNELS, reason='CUDA not available')
     def test_device_compatibility_psd_behaves_correctly_device_v2(self):
         """Test operation on different devices."""
         # Arrange
