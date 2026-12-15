@@ -102,8 +102,7 @@ def design_filter(sig_len, fs, low_hz=None, high_hz=None, cycle=3, is_bandstop=F
             fs=fs,
             scale=True,
         )
-    except Exception as e:
-        print(e)
+    except Exception:
         raise
 
     return h
