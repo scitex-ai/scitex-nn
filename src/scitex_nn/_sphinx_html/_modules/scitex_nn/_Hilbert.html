@@ -9,6 +9,7 @@
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
@@ -83,7 +84,7 @@
 <div class="viewcode-block" id="Hilbert">
 <a class="viewcode-back" href="../../api.html#scitex_nn.Hilbert">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Hilbert</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Differentiable Hilbert transform → analytic signal.</span>
+<span class="w">    </span><span class="sd">"""Differentiable Hilbert transform → analytic signal.</span>
 
 <span class="sd">    Matches ``scipy.signal.hilbert`` to float-precision. The analytic-</span>
 <span class="sd">    signal mask is a constant tensor (1 at DC + Nyquist, 2 at positive</span>
@@ -101,7 +102,7 @@
 <span class="sd">        Cast input to half precision (output is cast back to float32).</span>
 <span class="sd">    in_place : bool</span>
 <span class="sd">        If False, the input is cloned before processing.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">seq_len</span><span class="p">,</span> <span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">fp16</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">in_place</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -120,7 +121,7 @@
         <span class="k">else</span><span class="p">:</span>
             <span class="n">h</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.0</span>
             <span class="n">h</span><span class="p">[</span><span class="mi">1</span> <span class="p">:</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="mf">2.0</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">register_buffer</span><span class="p">(</span><span class="s2">&quot;h_mask&quot;</span><span class="p">,</span> <span class="n">h</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">register_buffer</span><span class="p">(</span><span class="s2">"h_mask"</span><span class="p">,</span> <span class="n">h</span><span class="p">)</span>
 
 <div class="viewcode-block" id="Hilbert.hilbert_transform">
 <a class="viewcode-back" href="../../api.html#scitex_nn.Hilbert.hilbert_transform">[docs]</a>

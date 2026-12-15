@@ -9,6 +9,7 @@
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
 
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
@@ -74,7 +75,7 @@
   <h1>Source code for scitex_nn._aug._SwapChannels</h1><div class="highlight"><pre>
 <span></span><span class="ch">#!/usr/bin/env python3</span>
 <span class="c1"># -*- coding: utf-8 -*-</span>
-<span class="c1"># Time-stamp: &quot;2023-05-04 21:21:19 (ywatanabe)&quot;</span>
+<span class="c1"># Time-stamp: "2023-05-04 21:21:19 (ywatanabe)"</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
 
@@ -97,7 +98,7 @@
 <div class="viewcode-block" id="SwapChannels.forward">
 <a class="viewcode-back" href="../../../api.html#scitex_nn.SwapChannels.forward">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;x: [batch_size, n_chs, seq_len]&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""x: [batch_size, n_chs, seq_len]"""</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">training</span><span class="p">:</span>
             <span class="n">orig_chs</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
 
@@ -118,13 +119,17 @@
 
 
 
-<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">scitex_logging</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">slogging</span>
+
+    <span class="n">_out</span> <span class="o">=</span> <span class="n">slogging</span><span class="o">.</span><span class="n">getPlainConsole</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
+
     <span class="c1">## Demo data</span>
     <span class="n">bs</span><span class="p">,</span> <span class="n">n_chs</span><span class="p">,</span> <span class="n">seq_len</span> <span class="o">=</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">360</span><span class="p">,</span> <span class="mi">1000</span>
     <span class="n">x</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="n">bs</span><span class="p">,</span> <span class="n">n_chs</span><span class="p">,</span> <span class="n">seq_len</span><span class="p">)</span>
 
     <span class="n">sc</span> <span class="o">=</span> <span class="n">SwapChannels</span><span class="p">()</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">sc</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>  <span class="c1"># [16, 19, 1000]</span>
+    <span class="n">_out</span><span class="o">.</span><span class="n">emit</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">sc</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">.</span><span class="n">shape</span><span class="p">))</span>  <span class="c1"># [16, 19, 1000]</span>
 
     <span class="c1"># sb = SubjectBlock(n_chs=n_chs)</span>
     <span class="c1"># print(sb(x, s).shape) # [16, 270, 1000]</span>
