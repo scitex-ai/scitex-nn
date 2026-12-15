@@ -20,6 +20,7 @@ import pytest
 pytest.importorskip("torch")
 import numpy as np
 import torch
+from _cuda import CUDA_RUNS_KERNELS
 import torch.nn as nn
 
 from scitex_nn import AxiswiseDropout
@@ -398,7 +399,7 @@ class TestAxiswiseDropoutDeviceCompatibility:
         pass
         assert output.shape == x.shape
 
-    @pytest.mark.skipif(not torch.cuda.is_available(), reason='CUDA not available')
+    @pytest.mark.skipif(not CUDA_RUNS_KERNELS, reason='CUDA not available')
     def test_cuda_operation_axiswise_dropout_behaves_correctly_type(self):
         """Test operation on CUDA."""
         # Arrange
@@ -411,7 +412,7 @@ class TestAxiswiseDropoutDeviceCompatibility:
         assert output.device.type == 'cuda'
         pass
 
-    @pytest.mark.skipif(not torch.cuda.is_available(), reason='CUDA not available')
+    @pytest.mark.skipif(not CUDA_RUNS_KERNELS, reason='CUDA not available')
     def test_cuda_operation_axiswise_dropout_behaves_correctly_shape(self):
         """Test operation on CUDA."""
         # Arrange
@@ -424,7 +425,7 @@ class TestAxiswiseDropoutDeviceCompatibility:
         pass
         assert output.shape == x.shape
 
-    @pytest.mark.skipif(not torch.cuda.is_available(), reason='CUDA not available')
+    @pytest.mark.skipif(not CUDA_RUNS_KERNELS, reason='CUDA not available')
     def test_mixed_device_handling(self):
         """Test handling of mixed CPU/GPU tensors."""
         # Arrange

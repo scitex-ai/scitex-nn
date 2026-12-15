@@ -21,6 +21,7 @@ import pytest
 pytest.importorskip("torch")
 import numpy as np
 import torch
+from _cuda import CUDA_RUNS_KERNELS
 import torch.nn as nn
 
 from scitex_nn import TransposeLayer
@@ -396,7 +397,7 @@ class TestTransposeLayerDeviceCompatibility:
         pass
         assert output.device.type == 'cpu'
 
-    @pytest.mark.skipif(not torch.cuda.is_available(), reason='CUDA not available')
+    @pytest.mark.skipif(not CUDA_RUNS_KERNELS, reason='CUDA not available')
     def test_cuda_operation_transpose_layer_behaves_correctly_device(self):
         """Test transpose operation on CUDA."""
         # Arrange
@@ -409,7 +410,7 @@ class TestTransposeLayerDeviceCompatibility:
         pass
         pass
 
-    @pytest.mark.skipif(not torch.cuda.is_available(), reason='CUDA not available')
+    @pytest.mark.skipif(not CUDA_RUNS_KERNELS, reason='CUDA not available')
     def test_cuda_operation_transpose_layer_behaves_correctly_type(self):
         """Test transpose operation on CUDA."""
         # Arrange
@@ -422,7 +423,7 @@ class TestTransposeLayerDeviceCompatibility:
         assert output.device.type == 'cuda'
         pass
 
-    @pytest.mark.skipif(not torch.cuda.is_available(), reason='CUDA not available')
+    @pytest.mark.skipif(not CUDA_RUNS_KERNELS, reason='CUDA not available')
     def test_cuda_operation_transpose_layer_behaves_correctly_allclose(self):
         """Test transpose operation on CUDA."""
         # Arrange
@@ -435,7 +436,7 @@ class TestTransposeLayerDeviceCompatibility:
         pass
         assert torch.allclose(output.cpu(), x.cpu().transpose(0, 1))
 
-    @pytest.mark.skipif(not torch.cuda.is_available(), reason='CUDA not available')
+    @pytest.mark.skipif(not CUDA_RUNS_KERNELS, reason='CUDA not available')
     def test_cpu_to_cuda_transfer(self):
         """Test moving layer from CPU to CUDA."""
         # Arrange

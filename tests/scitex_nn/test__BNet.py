@@ -11,6 +11,7 @@ import pytest
 # Required for this module
 pytest.importorskip("torch")
 import torch
+from _cuda import CUDA_RUNS_KERNELS
 import torch.nn as nn
 
 import scitex_nn
@@ -270,7 +271,7 @@ class TestBNet:
         # Assert
         assert output.device.type == "cpu"
 
-    @pytest.mark.skipif(not torch.cuda.is_available(), reason="CUDA not available")
+    @pytest.mark.skipif(not CUDA_RUNS_KERNELS, reason="CUDA not available")
     def test_bnet_forward_output_is_on_cuda(self, base_bnet_config, mnet_config):
         """Test forward output is on CUDA for a CUDA input."""
         # Arrange

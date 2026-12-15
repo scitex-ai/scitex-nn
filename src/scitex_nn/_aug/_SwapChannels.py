@@ -39,12 +39,16 @@ class SwapChannels(nn.Module):
 
 
 if __name__ == "__main__":
+    import scitex_logging as slogging
+
+    _out = slogging.getPlainConsole(__name__)
+
     ## Demo data
     bs, n_chs, seq_len = 16, 360, 1000
     x = torch.rand(bs, n_chs, seq_len)
 
     sc = SwapChannels()
-    print(sc(x).shape)  # [16, 19, 1000]
+    _out.emit(str(sc(x).shape))  # [16, 19, 1000]
 
     # sb = SubjectBlock(n_chs=n_chs)
     # print(sb(x, s).shape) # [16, 270, 1000]

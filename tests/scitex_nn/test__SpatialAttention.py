@@ -10,6 +10,7 @@ import pytest
 pytest.importorskip("torch")
 import numpy as np
 import torch
+from _cuda import CUDA_RUNS_KERNELS
 import torch.nn as nn
 
 from scitex_nn import SpatialAttention
@@ -360,7 +361,7 @@ class TestSpatialAttentionDevice:
         # Assert
         assert output.device.type == 'cpu'
 
-    @pytest.mark.skipif(not torch.cuda.is_available(), reason='CUDA not available')
+    @pytest.mark.skipif(not CUDA_RUNS_KERNELS, reason='CUDA not available')
     def test_cuda_computation_spatial_attention_behaves_correctly(self):
         """Test computation on CUDA."""
         # Arrange
@@ -371,7 +372,7 @@ class TestSpatialAttentionDevice:
         # Assert
         assert output.device.type == 'cuda'
 
-    @pytest.mark.skipif(not torch.cuda.is_available(), reason='CUDA not available')
+    @pytest.mark.skipif(not CUDA_RUNS_KERNELS, reason='CUDA not available')
     def test_device_movement_spatial_attention_behaves_correctly(self):
         """Test moving module between devices."""
         # Arrange

@@ -14,6 +14,7 @@ import warnings
 
 import numpy as np
 import torch
+from _cuda import CUDA_RUNS_KERNELS
 import torch.nn as nn
 
 
@@ -844,7 +845,7 @@ class TestDeviceCompatibility:
         # Assert
         assert output.device.type == "cpu"
 
-    @pytest.mark.skipif(not torch.cuda.is_available(), reason="CUDA not available")
+    @pytest.mark.skipif(not CUDA_RUNS_KERNELS, reason="CUDA not available")
     def test_cuda_computation_modulation_index_behaves_correctly_is_cuda(self):
         """Test computation on CUDA if available."""
         # Arrange
@@ -859,7 +860,7 @@ class TestDeviceCompatibility:
         assert output.is_cuda
         pass
 
-    @pytest.mark.skipif(not torch.cuda.is_available(), reason="CUDA not available")
+    @pytest.mark.skipif(not CUDA_RUNS_KERNELS, reason="CUDA not available")
     def test_cuda_computation_modulation_index_behaves_correctly_device(self):
         """Test computation on CUDA if available."""
         # Arrange
@@ -874,7 +875,7 @@ class TestDeviceCompatibility:
         pass
         assert output.device == pha.device
 
-    @pytest.mark.skipif(not torch.cuda.is_available(), reason="CUDA not available")
+    @pytest.mark.skipif(not CUDA_RUNS_KERNELS, reason="CUDA not available")
     def test_device_consistency_with_amp_prob(self):
         """Test device handling when returning amplitude probabilities."""
         # Arrange

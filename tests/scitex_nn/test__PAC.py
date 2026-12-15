@@ -13,6 +13,7 @@ import tempfile
 
 import numpy as np
 import torch
+from _cuda import CUDA_RUNS_KERNELS
 import torch.nn as nn
 
 
@@ -285,7 +286,7 @@ class TestPACForward:
         pass
         assert output.shape[1] == n_chs
 
-    @pytest.mark.skipif(not torch.cuda.is_available(), reason="CUDA not available")
+    @pytest.mark.skipif(not CUDA_RUNS_KERNELS, reason="CUDA not available")
     def test_forward_with_cuda_is_cuda(self):
         """Test forward pass on CUDA device if available."""
         # Arrange
@@ -299,7 +300,7 @@ class TestPACForward:
         assert output.is_cuda
         pass
 
-    @pytest.mark.skipif(not torch.cuda.is_available(), reason="CUDA not available")
+    @pytest.mark.skipif(not CUDA_RUNS_KERNELS, reason="CUDA not available")
     def test_forward_with_cuda_device(self):
         """Test forward pass on CUDA device if available."""
         # Arrange
@@ -382,7 +383,7 @@ class TestPACSurrogates:
     """
 
     @pytest.mark.skipif(
-        not torch.cuda.is_available(),
+        not CUDA_RUNS_KERNELS,
         reason="Surrogate generation requires CUDA (hardcoded device='cuda')",
     )
     def test_generate_surrogates_basic(self):
@@ -399,7 +400,7 @@ class TestPACSurrogates:
         assert surrogates.shape[2] == 10
 
     @pytest.mark.skipif(
-        not torch.cuda.is_available(),
+        not CUDA_RUNS_KERNELS,
         reason="Surrogate generation requires CUDA (hardcoded device='cuda')",
     )
     def test_z_score_normalization_shape(self):
@@ -418,7 +419,7 @@ class TestPACSurrogates:
         pass
 
     @pytest.mark.skipif(
-        not torch.cuda.is_available(),
+        not CUDA_RUNS_KERNELS,
         reason="Surrogate generation requires CUDA (hardcoded device='cuda')",
     )
     def test_z_score_normalization_any(self):
@@ -437,7 +438,7 @@ class TestPACSurrogates:
         assert not torch.isnan(z_scores).any()
 
     @pytest.mark.skipif(
-        not torch.cuda.is_available(),
+        not CUDA_RUNS_KERNELS,
         reason="Surrogate generation requires CUDA (hardcoded device='cuda')",
     )
     def test_surrogate_batch_processing_check1(self):
@@ -455,7 +456,7 @@ class TestPACSurrogates:
         pass
 
     @pytest.mark.skipif(
-        not torch.cuda.is_available(),
+        not CUDA_RUNS_KERNELS,
         reason="Surrogate generation requires CUDA (hardcoded device='cuda')",
     )
     def test_surrogate_batch_processing_check2(self):
@@ -1000,7 +1001,7 @@ class TestPACMemoryEfficiency:
     """Test memory efficiency and optimization."""
 
     @pytest.mark.skipif(
-        not torch.cuda.is_available(),
+        not CUDA_RUNS_KERNELS,
         reason="Surrogate generation requires CUDA (hardcoded device='cuda' in source)",
     )
     def test_memory_efficient_surrogate_generation(self):
@@ -1016,7 +1017,7 @@ class TestPACMemoryEfficiency:
         # Assert
         assert surrogates.shape[2] == 100
 
-    @pytest.mark.skipif(not torch.cuda.is_available(), reason="CUDA not available")
+    @pytest.mark.skipif(not CUDA_RUNS_KERNELS, reason="CUDA not available")
     def test_gpu_memory_cleanup(self):
         """Test GPU memory cleanup after surrogate generation."""
         # Arrange
