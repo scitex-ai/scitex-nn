@@ -9,6 +9,7 @@
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
@@ -74,7 +75,7 @@
   <h1>Source code for scitex_nn._MNet_1000</h1><div class="highlight"><pre>
 <span></span><span class="ch">#!/usr/bin/env python3</span>
 <span class="c1"># -*- coding: utf-8 -*-</span>
-<span class="c1"># Time-stamp: &quot;2023-05-04 16:54:55 (ywatanabe)&quot;</span>
+<span class="c1"># Time-stamp: "2023-05-04 16:54:55 (ywatanabe)"</span>
 
 <span class="c1">#!/usr/bin/env python</span>
 
@@ -86,12 +87,12 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">scitex_nn</span>
 
 <span class="n">MNet_config</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;classes&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;class1&quot;</span><span class="p">,</span> <span class="s2">&quot;class2&quot;</span><span class="p">],</span>
-    <span class="s2">&quot;n_chs&quot;</span><span class="p">:</span> <span class="mi">270</span><span class="p">,</span>
-    <span class="s2">&quot;n_fc1&quot;</span><span class="p">:</span> <span class="mi">1024</span><span class="p">,</span>
-    <span class="s2">&quot;d_ratio1&quot;</span><span class="p">:</span> <span class="mf">0.85</span><span class="p">,</span>
-    <span class="s2">&quot;n_fc2&quot;</span><span class="p">:</span> <span class="mi">256</span><span class="p">,</span>
-    <span class="s2">&quot;d_ratio2&quot;</span><span class="p">:</span> <span class="mf">0.85</span><span class="p">,</span>
+    <span class="s2">"classes"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"class1"</span><span class="p">,</span> <span class="s2">"class2"</span><span class="p">],</span>
+    <span class="s2">"n_chs"</span><span class="p">:</span> <span class="mi">270</span><span class="p">,</span>
+    <span class="s2">"n_fc1"</span><span class="p">:</span> <span class="mi">1024</span><span class="p">,</span>
+    <span class="s2">"d_ratio1"</span><span class="p">:</span> <span class="mf">0.85</span><span class="p">,</span>
+    <span class="s2">"n_fc2"</span><span class="p">:</span> <span class="mi">256</span><span class="p">,</span>
+    <span class="s2">"d_ratio2"</span><span class="p">:</span> <span class="mf">0.85</span><span class="p">,</span>
 <span class="p">}</span>
 
 
@@ -109,7 +110,7 @@
         <span class="c1"># conv</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">backborn</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span>
             <span class="o">*</span><span class="p">[</span>
-                <span class="n">nn</span><span class="o">.</span><span class="n">Conv2d</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">kernel_size</span><span class="o">=</span><span class="p">(</span><span class="n">config</span><span class="p">[</span><span class="s2">&quot;n_chs&quot;</span><span class="p">],</span> <span class="mi">4</span><span class="p">)),</span>
+                <span class="n">nn</span><span class="o">.</span><span class="n">Conv2d</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">kernel_size</span><span class="o">=</span><span class="p">(</span><span class="n">config</span><span class="p">[</span><span class="s2">"n_chs"</span><span class="p">],</span> <span class="mi">4</span><span class="p">)),</span>
                 <span class="n">nn</span><span class="o">.</span><span class="n">Mish</span><span class="p">(),</span>
                 <span class="n">nn</span><span class="o">.</span><span class="n">Conv2d</span><span class="p">(</span><span class="mi">40</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">kernel_size</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">)),</span>
                 <span class="n">nn</span><span class="o">.</span><span class="n">BatchNorm2d</span><span class="p">(</span><span class="mi">40</span><span class="p">),</span>
@@ -125,12 +126,12 @@
                 <span class="n">nn</span><span class="o">.</span><span class="n">MaxPool2d</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)),</span>
                 <span class="n">nn</span><span class="o">.</span><span class="n">Mish</span><span class="p">(),</span>
                 <span class="n">ReshapeLayer</span><span class="p">(),</span>
-                <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">N_FC_IN</span><span class="p">,</span> <span class="n">config</span><span class="p">[</span><span class="s2">&quot;n_fc1&quot;</span><span class="p">]),</span>
+                <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">N_FC_IN</span><span class="p">,</span> <span class="n">config</span><span class="p">[</span><span class="s2">"n_fc1"</span><span class="p">]),</span>
             <span class="p">]</span>
         <span class="p">)</span>
 
         <span class="c1"># # conv</span>
-        <span class="c1"># self.conv1 = nn.Conv2d(1, 40, kernel_size=(config[&quot;n_chs&quot;], 4))</span>
+        <span class="c1"># self.conv1 = nn.Conv2d(1, 40, kernel_size=(config["n_chs"], 4))</span>
         <span class="c1"># self.act1 = nn.Mish()</span>
 
         <span class="c1"># self.conv2 = nn.Conv2d(40, 40, kernel_size=(1, 4))</span>
@@ -151,20 +152,20 @@
         <span class="c1"># self.act4 = nn.Mish()</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">fc</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span>
-            <span class="c1"># nn.Linear(N_FC_IN, config[&quot;n_fc1&quot;]),</span>
+            <span class="c1"># nn.Linear(N_FC_IN, config["n_fc1"]),</span>
             <span class="n">nn</span><span class="o">.</span><span class="n">Mish</span><span class="p">(),</span>
-            <span class="n">nn</span><span class="o">.</span><span class="n">Dropout</span><span class="p">(</span><span class="n">config</span><span class="p">[</span><span class="s2">&quot;d_ratio1&quot;</span><span class="p">]),</span>
-            <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">config</span><span class="p">[</span><span class="s2">&quot;n_fc1&quot;</span><span class="p">],</span> <span class="n">config</span><span class="p">[</span><span class="s2">&quot;n_fc2&quot;</span><span class="p">]),</span>
+            <span class="n">nn</span><span class="o">.</span><span class="n">Dropout</span><span class="p">(</span><span class="n">config</span><span class="p">[</span><span class="s2">"d_ratio1"</span><span class="p">]),</span>
+            <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">config</span><span class="p">[</span><span class="s2">"n_fc1"</span><span class="p">],</span> <span class="n">config</span><span class="p">[</span><span class="s2">"n_fc2"</span><span class="p">]),</span>
             <span class="n">nn</span><span class="o">.</span><span class="n">Mish</span><span class="p">(),</span>
-            <span class="n">nn</span><span class="o">.</span><span class="n">Dropout</span><span class="p">(</span><span class="n">config</span><span class="p">[</span><span class="s2">&quot;d_ratio2&quot;</span><span class="p">]),</span>
-            <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">config</span><span class="p">[</span><span class="s2">&quot;n_fc2&quot;</span><span class="p">],</span> <span class="nb">len</span><span class="p">(</span><span class="n">config</span><span class="p">[</span><span class="s2">&quot;classes&quot;</span><span class="p">])),</span>
+            <span class="n">nn</span><span class="o">.</span><span class="n">Dropout</span><span class="p">(</span><span class="n">config</span><span class="p">[</span><span class="s2">"d_ratio2"</span><span class="p">]),</span>
+            <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">config</span><span class="p">[</span><span class="s2">"n_fc2"</span><span class="p">],</span> <span class="nb">len</span><span class="p">(</span><span class="n">config</span><span class="p">[</span><span class="s2">"classes"</span><span class="p">])),</span>
         <span class="p">)</span>
 
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_reshape_input</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">n_chs</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        (batch, channel, time_length) -&gt; (batch, channel, time_length, new_axis)</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="n">x</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
             <span class="n">x</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">unsqueeze</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">==</span> <span class="n">n_chs</span><span class="p">:</span>
@@ -181,7 +182,7 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
         <span class="c1"># # time-wise normalization</span>
         <span class="c1"># x = self._znorm_along_the_last_dim(x)</span>
-        <span class="c1"># x = self._reshape_input(x, self.config[&quot;n_chs&quot;])</span>
+        <span class="c1"># x = self._reshape_input(x, self.config["n_chs"])</span>
 
         <span class="c1"># x = self.backborn(x)</span>
         <span class="n">x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">forward_bb</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
@@ -198,7 +199,7 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">forward_bb</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
         <span class="c1"># time-wise normalization</span>
         <span class="n">x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_znorm_along_the_last_dim</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
-        <span class="n">x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_reshape_input</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="p">[</span><span class="s2">&quot;n_chs&quot;</span><span class="p">])</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_reshape_input</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="p">[</span><span class="s2">"n_chs"</span><span class="p">])</span>
         <span class="n">x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">backborn</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">x</span></div>
 </div>
@@ -237,7 +238,11 @@
 
 
 
-<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">scitex_logging</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">slogging</span>
+
+    <span class="n">_out</span> <span class="o">=</span> <span class="n">slogging</span><span class="o">.</span><span class="n">getPlainConsole</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
+
     <span class="c1">## Demo data</span>
     <span class="n">BS</span><span class="p">,</span> <span class="n">N_CHS</span><span class="p">,</span> <span class="n">SEQ_LEN</span> <span class="o">=</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">270</span><span class="p">,</span> <span class="mi">1000</span>
     <span class="n">x</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="n">BS</span><span class="p">,</span> <span class="n">N_CHS</span><span class="p">,</span> <span class="n">SEQ_LEN</span><span class="p">)</span><span class="o">.</span><span class="n">cuda</span><span class="p">()</span>
@@ -247,7 +252,7 @@
 
     <span class="n">y</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
     <span class="n">summary</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">y</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+    <span class="n">_out</span><span class="o">.</span><span class="n">emit</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">y</span><span class="o">.</span><span class="n">shape</span><span class="p">))</span>
 
 <span class="c1"># Backward compatibility</span>
 <span class="n">MNet_1000</span> <span class="o">=</span> <span class="n">MNet1000</span>  <span class="c1"># Deprecated: use MNet1000 instead</span>

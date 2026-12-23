@@ -9,6 +9,7 @@
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
@@ -74,16 +75,16 @@
   <h1>Source code for scitex_nn._ModulationIndex</h1><div class="highlight"><pre>
 <span></span><span class="ch">#!/usr/bin/env python3</span>
 <span class="c1"># -*- coding: utf-8 -*-</span>
-<span class="c1"># Time-stamp: &quot;2024-11-04 02:08:01 (ywatanabe)&quot;</span>
+<span class="c1"># Time-stamp: "2024-11-04 02:08:01 (ywatanabe)"</span>
 <span class="c1"># File: ./scitex_repo/src/scitex/nn/_ModulationIndex.py</span>
 
 <span class="c1">#!/usr/bin/env python3</span>
 <span class="c1"># -*- coding: utf-8 -*-</span>
-<span class="c1"># Time-stamp: &quot;2024-10-15 14:12:55 (ywatanabe)&quot;</span>
+<span class="c1"># Time-stamp: "2024-10-15 14:12:55 (ywatanabe)"</span>
 
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 <span class="sd">This script defines the ModulationIndex module.</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 <span class="c1"># Imports</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
@@ -104,7 +105,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">n_bins</span> <span class="o">=</span> <span class="n">n_bins</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">fp16</span> <span class="o">=</span> <span class="n">fp16</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">register_buffer</span><span class="p">(</span>
-            <span class="s2">&quot;pha_bin_cutoffs&quot;</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span> <span class="n">n_bins</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+            <span class="s2">"pha_bin_cutoffs"</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span> <span class="n">n_bins</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
         <span class="p">)</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">amp_prob</span> <span class="o">=</span> <span class="n">amp_prob</span>
@@ -123,7 +124,7 @@
 <div class="viewcode-block" id="ModulationIndex.forward">
 <a class="viewcode-back" href="../../api.html#scitex_nn.ModulationIndex.forward">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pha</span><span class="p">,</span> <span class="n">amp</span><span class="p">,</span> <span class="n">epsilon</span><span class="o">=</span><span class="mf">1e-9</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Compute the Modulation Index based on phase (pha) and amplitude (amp) tensors.</span>
 
 <span class="sd">        Parameters</span>
@@ -139,7 +140,7 @@
 <span class="sd">        -------</span>
 <span class="sd">        MI : torch.Tensor</span>
 <span class="sd">            The Modulation Index for each batch and channel.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># Coerce numpy arrays to torch tensors for callers that pass plain ndarrays</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">pha</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">):</span>
             <span class="n">pha</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">as_tensor</span><span class="p">(</span><span class="n">pha</span><span class="p">)</span>
@@ -195,14 +196,14 @@
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">amp_prob</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">amp_probs</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span>
 
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">        matplotlib.use(&quot;TkAgg&quot;)</span>
-<span class="sd">        fig, ax = scitex.plt.subplots(subplot_kw={&#39;polar&#39;: True})</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        matplotlib.use("TkAgg")</span>
+<span class="sd">        fig, ax = scitex.plt.subplots(subplot_kw={'polar': True})</span>
 <span class="sd">        yy = amp_probs[0, 0, 0, 0, 0, 0, :].detach().cpu().numpy()</span>
 <span class="sd">        xx = ((self.pha_bin_cutoffs[1:] + self.pha_bin_cutoffs[:-1]) / 2).detach().cpu().numpy()</span>
 <span class="sd">        ax.bar(xx, yy, width=.1)</span>
 <span class="sd">        plt.show()</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="n">MI</span> <span class="o">=</span> <span class="p">(</span>
             <span class="n">torch</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_bins</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">)</span> <span class="o">+</span> <span class="n">epsilon</span><span class="p">)</span>
@@ -225,9 +226,9 @@
         <span class="n">MI</span> <span class="o">=</span> <span class="n">MI</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="n">i_segment</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">MI</span><span class="o">.</span><span class="n">isnan</span><span class="p">()</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
-            <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="s2">&quot;NaN values detected in Modulation Index calculation.&quot;</span><span class="p">)</span>
+            <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="s2">"NaN values detected in Modulation Index calculation."</span><span class="p">)</span>
             <span class="c1"># raise ValueError(</span>
-            <span class="c1">#     &quot;NaN values detected in Modulation Index calculation.&quot;</span>
+            <span class="c1">#     "NaN values detected in Modulation Index calculation."</span>
             <span class="c1"># )</span>
 
         <span class="k">return</span> <span class="n">MI</span></div>
@@ -263,7 +264,7 @@
     <span class="p">)</span>
 
 
-<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">scitex</span>
 
@@ -275,10 +276,10 @@
     <span class="c1"># Parameters</span>
     <span class="n">FS</span> <span class="o">=</span> <span class="mi">512</span>
     <span class="n">T_SEC</span> <span class="o">=</span> <span class="mi">1</span>
-    <span class="n">device</span> <span class="o">=</span> <span class="s2">&quot;cuda&quot;</span>
+    <span class="n">device</span> <span class="o">=</span> <span class="s2">"cuda"</span>
 
     <span class="c1"># Demo signal</span>
-    <span class="n">xx</span><span class="p">,</span> <span class="n">tt</span><span class="p">,</span> <span class="n">fs</span> <span class="o">=</span> <span class="n">scitex</span><span class="o">.</span><span class="n">dsp</span><span class="o">.</span><span class="n">demo_sig</span><span class="p">(</span><span class="n">fs</span><span class="o">=</span><span class="n">FS</span><span class="p">,</span> <span class="n">t_sec</span><span class="o">=</span><span class="n">T_SEC</span><span class="p">,</span> <span class="n">sig_type</span><span class="o">=</span><span class="s2">&quot;tensorpac&quot;</span><span class="p">)</span>
+    <span class="n">xx</span><span class="p">,</span> <span class="n">tt</span><span class="p">,</span> <span class="n">fs</span> <span class="o">=</span> <span class="n">scitex</span><span class="o">.</span><span class="n">dsp</span><span class="o">.</span><span class="n">demo_sig</span><span class="p">(</span><span class="n">fs</span><span class="o">=</span><span class="n">FS</span><span class="p">,</span> <span class="n">t_sec</span><span class="o">=</span><span class="n">T_SEC</span><span class="p">,</span> <span class="n">sig_type</span><span class="o">=</span><span class="s2">"tensorpac"</span><span class="p">)</span>
     <span class="c1"># xx.shape: (8, 19, 20, 512)</span>
 
     <span class="c1"># Tensorpac</span>
@@ -306,16 +307,16 @@
         <span class="n">pac_scitex</span><span class="p">,</span> <span class="n">pac_tp</span><span class="p">,</span> <span class="n">freqs_pha</span><span class="p">,</span> <span class="n">freqs_amp</span>
     <span class="p">)</span>
     <span class="c1"># fig = plot_PAC_scitex_vs_tensorpac(pac_scitex, pac_tp, freqs_pha, freqs_amp)</span>
-    <span class="n">scitex</span><span class="o">.</span><span class="n">io</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">fig</span><span class="p">,</span> <span class="n">CONFIG</span><span class="p">[</span><span class="s2">&quot;SDIR&quot;</span><span class="p">]</span> <span class="o">+</span> <span class="s2">&quot;modulation_index.png&quot;</span><span class="p">)</span>  <span class="c1"># plt.show()</span>
+    <span class="n">scitex</span><span class="o">.</span><span class="n">io</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">fig</span><span class="p">,</span> <span class="n">CONFIG</span><span class="p">[</span><span class="s2">"SDIR"</span><span class="p">]</span> <span class="o">+</span> <span class="s2">"modulation_index.png"</span><span class="p">)</span>  <span class="c1"># plt.show()</span>
 
     <span class="c1"># Close</span>
     <span class="n">scitex</span><span class="o">.</span><span class="n">session</span><span class="o">.</span><span class="n">close</span><span class="p">(</span><span class="n">CONFIG</span><span class="p">)</span>
 
 <span class="c1"># EOF</span>
 
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 <span class="sd">/home/ywatanabe/proj/entrance/scitex/nn/_ModulationIndex.py</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 
 <span class="c1"># EOF</span>
