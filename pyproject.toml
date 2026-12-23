@@ -69,7 +69,7 @@ Documentation = "https://scitex-nn.readthedocs.io"
 where = ["src"]
 
 [tool.setuptools.package-data]
-scitex_nn = ["_skills/**/*.md"]
+scitex_nn = ["_skills/**/*.md", "_sphinx_html/**/*"]
 
 [project.entry-points."scitex_dev.skills"]
 scitex-nn = "scitex_nn"
