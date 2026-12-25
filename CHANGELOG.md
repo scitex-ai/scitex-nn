@@ -9,6 +9,8 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- `pyproject.toml`: the linter's table holds only the linter's settings. A stray list of
+  requirements stood in it; the real one is in the `dev` extra.
 - The release job runs on every runner. Before, it stopped on all runners outside the
   university cluster, because it made its scratch folder under `/data/gpfs`. It now
   uses the folder of the job and checks the image against its known digest.
