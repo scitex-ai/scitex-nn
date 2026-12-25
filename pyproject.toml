@@ -95,7 +95,3 @@ ignore = ["E501"]
 
 [tool.scitex-linter]
 library_dirs = ["src", "tests", "examples", "apps", "config", "docs"]
-
-dependencies = [
-    "scitex-dev>=0.17.8",
-]
