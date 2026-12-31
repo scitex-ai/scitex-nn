@@ -5,15 +5,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>scitex_nn._aug._FreqGainChanger &mdash; scitex-nn 0.1.16 documentation</title>
+  <title>scitex_nn._aug._FreqGainChanger &mdash; scitex-nn 0.1.17 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
 
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=d50bcae4"></script>
+      <script src="../../../_static/documentation_options.js?v=4adc2671"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -74,7 +75,6 @@
   <h1>Source code for scitex_nn._aug._FreqGainChanger</h1><div class="highlight"><pre>
 <span></span><span class="ch">#!/usr/bin/env python3</span>
 <span class="c1"># -*- coding: utf-8 -*-</span>
-<span class="c1"># Time-stamp: &quot;2023-04-23 11:02:34 (ywatanabe)&quot;</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">julius</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
@@ -86,12 +86,12 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">scitex_nn</span>
 
 <span class="c1"># BANDS_LIM_HZ_DICT = {</span>
-<span class="c1">#     &quot;delta&quot;: [0.5, 4],</span>
-<span class="c1">#     &quot;theta&quot;: [4, 8],</span>
-<span class="c1">#     &quot;lalpha&quot;: [8, 10],</span>
-<span class="c1">#     &quot;halpha&quot;: [10, 13],</span>
-<span class="c1">#     &quot;beta&quot;: [13, 32],</span>
-<span class="c1">#     &quot;gamma&quot;: [32, 75],</span>
+<span class="c1">#     "delta": [0.5, 4],</span>
+<span class="c1">#     "theta": [4, 8],</span>
+<span class="c1">#     "lalpha": [8, 10],</span>
+<span class="c1">#     "halpha": [10, 13],</span>
+<span class="c1">#     "beta": [13, 32],</span>
+<span class="c1">#     "gamma": [32, 75],</span>
 <span class="c1"># }</span>
 
 
@@ -102,10 +102,10 @@
 <span class="c1">#         self.n_bands = n_bands</span>
 <span class="c1">#         self.samp_rate = samp_rate</span>
 <span class="c1">#         # self.</span>
-<span class="c1">#         self.register_buffer(&quot;ones&quot;, torch.ones(self.n_bands))</span>
+<span class="c1">#         self.register_buffer("ones", torch.ones(self.n_bands))</span>
 
 <span class="c1">#     def forward(self, x):</span>
-<span class="c1">#         &quot;&quot;&quot;x: [batch_size, n_chs, seq_len]&quot;&quot;&quot;</span>
+<span class="c1">#         """x: [batch_size, n_chs, seq_len]"""</span>
 <span class="c1">#         x = julius.bands.split_bands(x, self.samp_rate, n_bands=self.n_bands)</span>
 
 <span class="c1">#         gains_orig = x.reshape(len(x), -1).abs().sum(axis=-1)</span>
@@ -134,12 +134,12 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">dropout</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Dropout</span><span class="p">(</span><span class="n">p</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">n_bands</span> <span class="o">=</span> <span class="n">n_bands</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">samp_rate</span> <span class="o">=</span> <span class="n">samp_rate</span>
-        <span class="c1"># self.register_buffer(&quot;ones&quot;, torch.ones(self.n_bands))</span>
+        <span class="c1"># self.register_buffer("ones", torch.ones(self.n_bands))</span>
 
 <div class="viewcode-block" id="FreqGainChanger.forward">
 <a class="viewcode-back" href="../../../api.html#scitex_nn.FreqGainChanger.forward">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;x: [batch_size, n_chs, seq_len]&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""x: [batch_size, n_chs, seq_len]"""</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">training</span><span class="p">:</span>
             <span class="n">x</span> <span class="o">=</span> <span class="n">julius</span><span class="o">.</span><span class="n">bands</span><span class="o">.</span><span class="n">split_bands</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">samp_rate</span><span class="p">,</span> <span class="n">n_bands</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">n_bands</span><span class="p">)</span>
             <span class="n">freq_gains</span> <span class="o">=</span> <span class="p">(</span>
@@ -175,7 +175,7 @@
         <span class="c1"># return x</span>
 
 
-<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
     <span class="c1"># Parameters</span>
     <span class="n">N_BANDS</span> <span class="o">=</span> <span class="mi">10</span>
     <span class="n">SAMP_RATE</span> <span class="o">=</span> <span class="mi">1000</span>
@@ -198,7 +198,7 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2026, Yusuke Watanabe.</p>
+    <p>&#169; Copyright 2026, SciTeX Contributors.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

@@ -1,9 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# Time-stamp: "2024-11-26 10:33:30 (ywatanabe)"
 # File: ./scitex_repo/src/scitex/nn/_PAC.py
 
-THIS_FILE = "/home/ywatanabe/proj/scitex_repo/src/scitex/nn/_PAC.py"
 
 # Imports
 import sys
@@ -395,9 +393,6 @@ if __name__ == "__main__":
 
 # EOF
 
-"""
-/home/ywatanabe/proj/entrance/scitex/dsp/nn/_PAC.py
-"""
 
 # # close
 # fig, axes = scitex.plt.subplots(ncols=2)

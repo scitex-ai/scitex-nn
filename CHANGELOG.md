@@ -7,6 +7,13 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.1.17] - 2027-01-01
+
+- Ship the HTML API documentation with the package for offline use.
+- Fix the channel gain demo and the linter configuration.
+- Use subprocess coverage so tests leave site-packages untouched.
+- Skip GPU tests on systems where Torch cannot run CUDA kernels.
+
 ## [0.1.13]
 
 - fix(deps): repoint scitex_gen imports to the public API (`from scitex_gen import to_even/to_odd`) after scitex-gen's `_numeric` reorg; the old private `scitex_gen._to_even`/`._to_odd` paths broke against scitex-gen 0.1.10

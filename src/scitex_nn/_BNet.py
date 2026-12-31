@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# Time-stamp: "2023-05-15 16:44:27 (ywatanabe)"
 
 import torch
 import torch.nn as nn

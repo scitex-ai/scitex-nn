@@ -1,7 +1,5 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# Timestamp: "2025-05-28 17:05:26 (ywatanabe)"
-# File: /ssh:sp:/home/ywatanabe/proj/scitex_repo/src/scitex/nn/_Filters.py
 # ----------------------------------------
 import os
 
@@ -9,11 +7,9 @@ __FILE__ = "./src/scitex/nn/_Filters.py"
 __DIR__ = os.path.dirname(__FILE__)
 # ----------------------------------------
 
-# Time-stamp: "2024-11-26 22:23:40 (ywatanabe)"
 
 import numpy as np
 
-THIS_FILE = "/home/ywatanabe/proj/scitex_repo/src/scitex/nn/_Filters.py"
 
 """
 Implements various neural network filter layers:
@@ -213,7 +209,6 @@ class BandPassFilter(BaseFilter1D):
         return kernels
 
 
-# /home/ywatanabe/proj/scitex/src/scitex/nn/_Filters.py:155: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
 #   kernels = torch.tensor(kernels).clone().detach()
 
 
@@ -504,8 +499,5 @@ if __name__ == "__main__":
     # Close
     scitex.session.close(CONFIG)
 
-"""
-/home/ywatanabe/proj/entrance/scitex/dsp/nn/_Filters.py
-"""
 
 # EOF

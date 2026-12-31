@@ -1,6 +1,4 @@
 #!/usr/bin/env python3
-# Time-stamp: "2025-01-06 (ywatanabe)"
-# /data/gpfs/projects/punim2354/ywatanabe/.claude-worktree/scitex_repo/tests/scitex/nn/test__SpatialAttention.py
 
 """Comprehensive test suite for SpatialAttention module."""
 
@@ -575,11 +573,9 @@ if __name__ == "__main__":
     pytest.main([os.path.abspath(__file__)])
 
 # --------------------------------------------------------------------------------
-# Start of Source Code from: /home/ywatanabe/proj/scitex-code/src/scitex/nn/_SpatialAttention.py
 # --------------------------------------------------------------------------------
 # #!/usr/bin/env python3
 # # -*- coding: utf-8 -*-
-# # Time-stamp: "2023-04-23 09:45:28 (ywatanabe)"
 #
 # import torch
 # import torch.nn as nn
@@ -604,5 +600,4 @@ if __name__ == "__main__":
 #         return x * x_orig
 
 # --------------------------------------------------------------------------------
-# End of Source Code from: /home/ywatanabe/proj/scitex-code/src/scitex/nn/_SpatialAttention.py
 # --------------------------------------------------------------------------------

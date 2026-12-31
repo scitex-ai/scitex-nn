@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# Time-stamp: "2025-01-01 00:00:00 (ywatanabe)"
 # File: test__ModulationIndex.py
 
 """Comprehensive test suite for Modulation Index computation neural network layer."""
@@ -1010,16 +1009,13 @@ if __name__ == "__main__":
     pytest.main([os.path.abspath(__file__)])
 
 # --------------------------------------------------------------------------------
-# Start of Source Code from: /home/ywatanabe/proj/scitex-code/src/scitex/nn/_ModulationIndex.py
 # --------------------------------------------------------------------------------
 # #!/usr/bin/env python3
 # # -*- coding: utf-8 -*-
-# # Time-stamp: "2024-11-04 02:08:01 (ywatanabe)"
 # # File: ./scitex_repo/src/scitex/nn/_ModulationIndex.py
 #
 # #!/usr/bin/env python3
 # # -*- coding: utf-8 -*-
-# # Time-stamp: "2024-10-15 14:12:55 (ywatanabe)"
 #
 # """
 # This script defines the ModulationIndex module.
@@ -1230,12 +1226,10 @@ if __name__ == "__main__":
 # # EOF
 #
 # """
-# /home/ywatanabe/proj/entrance/scitex/nn/_ModulationIndex.py
 # """
 #
 #
 # # EOF
 
 # --------------------------------------------------------------------------------
-# End of Source Code from: /home/ywatanabe/proj/scitex-code/src/scitex/nn/_ModulationIndex.py
 # --------------------------------------------------------------------------------

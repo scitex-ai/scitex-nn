@@ -1,8 +1,6 @@
 #!/usr/bin/env python3
-# Time-stamp: "2024-11-26 22:24:13 (ywatanabe)"
 # File: ./scitex_repo/src/scitex/dsp/utils/_differential_bandpass_filters.py
 
-THIS_FILE = "/home/ywatanabe/proj/scitex_repo/src/scitex/dsp/utils/_differential_bandpass_filters.py"
 
 import sys
 

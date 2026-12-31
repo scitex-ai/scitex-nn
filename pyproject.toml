@@ -4,12 +4,12 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "scitex-nn"
-version = "0.1.16"
+version = "0.1.17"
 description = "Neural network building blocks (BNet, Hilbert, PAC, Wavelet, Filters, …) — standalone module from the SciTeX ecosystem"
 readme = "README.md"
 license = "AGPL-3.0-only"
 requires-python = ">=3.9"
-authors = [{name = "Yusuke Watanabe", email = "ywatanabe@scitex.ai"}]
+authors = [{name = "SciTeX Contributors"}]
 keywords = ["scitex", "neural-network", "pytorch", "signal-processing"]
 classifiers = [
     "Development Status :: 3 - Alpha",
@@ -45,7 +45,8 @@ dev = [
     "flask",
     "ipdb",
     "pytest",
-    "pytest-cov",
+    "coverage[toml]>=7.10",  # patch = ["subprocess"] below
+    "pytest-cov>=7.0.0",
     "ruff",
     "scitex-dev>=0.11.7",
 ]
@@ -61,15 +62,15 @@ all = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/ywatanabe1989/scitex-nn"
-Repository = "https://github.com/ywatanabe1989/scitex-nn"
+Homepage = "https://github.com/scitex-ai/scitex-nn"
+Repository = "https://github.com/scitex-ai/scitex-nn"
 Documentation = "https://scitex-nn.readthedocs.io"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-scitex_nn = ["_skills/**/*.md"]
+scitex_nn = ["_skills/**/*.md", "_sphinx_html/**/*"]
 
 [project.entry-points."scitex_dev.skills"]
 scitex-nn = "scitex_nn"
@@ -82,6 +83,7 @@ addopts = ["--disable-warnings"]
 parallel = true
 source = ["scitex_nn"]
 concurrency = ["multiprocessing", "thread"]
+patch = ["subprocess"]
 
 [tool.ruff]
 target-version = "py39"
@@ -93,7 +95,3 @@ ignore = ["E501"]
 
 [tool.scitex-linter]
 library_dirs = ["src", "tests", "examples", "apps", "config", "docs"]
-
-dependencies = [
-    "scitex-dev>=0.17.8",
-]

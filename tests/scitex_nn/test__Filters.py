@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# Time-stamp: "2025-01-01 00:00:00 (ywatanabe)"
 # File: test__Filters.py
 
 """Test suite for the neural-network filter layers.
