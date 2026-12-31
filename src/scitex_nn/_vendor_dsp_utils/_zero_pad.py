@@ -1,8 +1,6 @@
 #!/usr/bin/env python3
-# Time-stamp: "2024-11-26 10:30:34 (ywatanabe)"
 # File: ./scitex_repo/src/scitex/dsp/utils/_zero_pad.py
 
-THIS_FILE = "/home/ywatanabe/proj/scitex_repo/src/scitex/dsp/utils/_zero_pad.py"
 
 import numpy as np
 

@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# Time-stamp: "2025-06-01 00:00:00 (ywatanabe)"
 # Tests for Power Spectral Density (PSD) layer
 
 import math
@@ -611,11 +610,9 @@ if __name__ == "__main__":
     pytest.main([os.path.abspath(__file__)])
 
 # --------------------------------------------------------------------------------
-# Start of Source Code from: /home/ywatanabe/proj/scitex-code/src/scitex/nn/_PSD.py
 # --------------------------------------------------------------------------------
 # #!/usr/bin/env python3
 # # -*- coding: utf-8 -*-
-# # Time-stamp: "2024-04-11 21:50:09 (ywatanabe)"
 #
 # import torch
 # import torch.nn as nn
@@ -654,5 +651,4 @@ if __name__ == "__main__":
 #         return psd, freqs
 
 # --------------------------------------------------------------------------------
-# End of Source Code from: /home/ywatanabe/proj/scitex-code/src/scitex/nn/_PSD.py
 # --------------------------------------------------------------------------------

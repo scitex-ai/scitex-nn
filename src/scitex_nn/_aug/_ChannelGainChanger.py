@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# Time-stamp: "2023-04-23 11:02:45 (ywatanabe)"
 
 import numpy as np
 import torch
@@ -40,7 +39,7 @@ if __name__ == "__main__":
     bs, n_chs, seq_len = 16, 360, 1000
     x = torch.rand(bs, n_chs, seq_len)
 
-    cgc = ChGainChanger(n_chs)
+    cgc = ChannelGainChanger(n_chs)
     _out.emit(str(cgc(x).shape))  # [16, 19, 1000]
 
     # sb = SubjectBlock(n_chs=n_chs)

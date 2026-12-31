@@ -1,11 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# Time-stamp: "2024-11-03 07:17:26 (ywatanabe)"
 # File: ./scitex_repo/src/scitex/nn/_Wavelet.py
 
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# Time-stamp: "2024-05-30 11:04:45 (ywatanabe)"
 
 
 import numpy as np

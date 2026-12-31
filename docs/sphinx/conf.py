@@ -1,18 +1,18 @@
 """Sphinx configuration for scitex-nn."""
 
-import os
+import re
 import sys
+from pathlib import Path
 
-sys.path.insert(0, os.path.abspath("../../src"))
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "src"))
 
 project = "scitex-nn"
-copyright = "2026, Yusuke Watanabe"
-author = "Yusuke Watanabe"
-
-try:
-    from scitex_nn import __version__ as release
-except ImportError:
-    release = "0.1.0"
+copyright = "2026, SciTeX Contributors"
+author = "SciTeX Contributors"
+release = re.search(
+    r'^version = "([^"]+)"', (ROOT / "pyproject.toml").read_text(encoding="utf-8"), re.M
+).group(1)
 
 extensions = [
     "sphinx.ext.autodoc",
@@ -47,6 +47,8 @@ autodoc_mock_imports = [
     "matplotlib",
     "pandas",
     "einops",
+    "scitex_decorators",
+    "scitex_math",
 ]
 
 # Public symbols are re-exported into the ``scitex_nn`` package namespace and
@@ -65,6 +67,8 @@ exclude_patterns = ["_build", "Thumbs.db", ".DS_Store"]
 source_suffix = {".rst": "restructuredtext", ".md": "markdown"}
 
 html_theme = "sphinx_rtd_theme"
+html_copy_source = False
+html_show_sourcelink = False
 html_static_path = ["_static"]
 
 intersphinx_mapping = {

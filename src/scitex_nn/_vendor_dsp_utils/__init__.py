@@ -1,13 +1,8 @@
-"""Vendored subset of scitex.dsp.utils needed by scitex_nn.
+"""DSP helpers from the SciTeX umbrella, distributed under AGPL-3.0-only.
 
-Prefers the real scitex.dsp.utils when scitex umbrella is installed
-(so behaviour stays in lockstep), falls back to the vendored copy when
-scitex_nn is used standalone without scitex.dsp.
+Source: https://github.com/scitex-ai/scitex-python
 """
 
-# Always use the vendored copy by default to keep scitex_nn standalone.
-# The umbrella ``scitex.dsp.utils`` import was unreliable across partial
-# installs (ImportError vs AttributeError) and is no longer a runtime dep.
 from ._differential_bandpass_filters import (
     build_bandpass_filters,
     init_bandpass_filters,

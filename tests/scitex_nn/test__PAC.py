@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# Time-stamp: "2025-01-01 00:00:00 (ywatanabe)"
 # File: test__PAC.py
 
 """Comprehensive test suite for Phase-Amplitude Coupling (PAC) neural network layer."""
@@ -1045,14 +1044,11 @@ if __name__ == "__main__":
     pytest.main([os.path.abspath(__file__)])
 
 # --------------------------------------------------------------------------------
-# Start of Source Code from: /home/ywatanabe/proj/scitex-code/src/scitex/nn/_PAC.py
 # --------------------------------------------------------------------------------
 # #!/usr/bin/env python3
 # # -*- coding: utf-8 -*-
-# # Time-stamp: "2024-11-26 10:33:30 (ywatanabe)"
 # # File: ./scitex_repo/src/scitex/nn/_PAC.py
 #
-# THIS_FILE = "/home/ywatanabe/proj/scitex_repo/src/scitex/nn/_PAC.py"
 #
 # # Imports
 # import sys
@@ -1443,7 +1439,6 @@ if __name__ == "__main__":
 # # EOF
 #
 # """
-# /home/ywatanabe/proj/entrance/scitex/dsp/nn/_PAC.py
 # """
 #
 # # # close
@@ -1464,5 +1459,4 @@ if __name__ == "__main__":
 # # EOF
 
 # --------------------------------------------------------------------------------
-# End of Source Code from: /home/ywatanabe/proj/scitex-code/src/scitex/nn/_PAC.py
 # --------------------------------------------------------------------------------

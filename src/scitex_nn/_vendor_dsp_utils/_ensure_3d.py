@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# Time-stamp: "2024-11-05 01:04:03 (ywatanabe)"
 # File: ./scitex_repo/src/scitex/dsp/utils/_ensure_3d.py
 
 from scitex_decorators import torch_fn

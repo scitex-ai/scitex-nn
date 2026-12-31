@@ -16,8 +16,8 @@
 <p align="center">
   <a href="https://pypi.org/project/scitex-nn/"><img src="https://img.shields.io/pypi/v/scitex-nn.svg" alt="PyPI"></a>
   <a href="https://pypi.org/project/scitex-nn/"><img src="https://img.shields.io/pypi/pyversions/scitex-nn.svg" alt="Python"></a>
-  <a href="https://github.com/ywatanabe1989/scitex-nn/actions/workflows/test.yml"><img src="https://github.com/ywatanabe1989/scitex-nn/actions/workflows/test.yml/badge.svg" alt="Tests"></a>
-  <a href="https://codecov.io/gh/ywatanabe1989/scitex-nn"><img src="https://codecov.io/gh/ywatanabe1989/scitex-nn/graph/badge.svg" alt="Coverage"></a>
+  <a href="https://github.com/scitex-ai/scitex-nn/actions/workflows/ci.yml"><img src="https://github.com/scitex-ai/scitex-nn/actions/workflows/ci.yml/badge.svg" alt="Tests"></a>
+  <a href="https://codecov.io/gh/scitex-ai/scitex-nn"><img src="https://codecov.io/gh/scitex-ai/scitex-nn/graph/badge.svg" alt="Coverage"></a>
   <a href="https://scitex-nn.readthedocs.io/en/latest/"><img src="https://readthedocs.org/projects/scitex-nn/badge/?version=latest" alt="Docs"></a>
   <a href="https://www.gnu.org/licenses/agpl-3.0"><img src="https://img.shields.io/badge/license-AGPL_v3-blue.svg" alt="License: AGPL v3"></a>
 </p>
@@ -40,6 +40,33 @@ Requires Python >= 3.9.
 ```bash
 pip install scitex-nn
 ```
+
+## Quick Start
+
+Apply the Hilbert transform to four invented samples. The example shows the length of the returned representation.
+
+```bash
+pip install scitex-nn
+```
+
+Copy this into `example.py` and run `python example.py`.
+
+```python
+import torch
+from scitex_nn import Hilbert
+
+signal = torch.tensor([0.0, 1.0, 0.0, -1.0])
+transformed = Hilbert(seq_len=4, dim=-1)(signal)
+print(f"Output samples: {transformed.shape[-1]}")
+```
+
+It prints:
+
+```text
+Output samples: 2
+```
+
+Tested with 0.1.17.
 
 ## 2 Interfaces
 

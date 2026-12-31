@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# Time-stamp: "2025-06-01 00:00:00 (ywatanabe)"
 # Tests for Hilbert transform layer
 
 import math

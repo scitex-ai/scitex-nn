@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# Time-stamp: "2025-01-06 (ywatanabe)"
 # File: tests/scitex/nn/test__Wavelet.py
 
 """Comprehensive test suite for Wavelet module.
@@ -769,16 +768,13 @@ if __name__ == "__main__":
     pytest.main([os.path.abspath(__file__)])
 
 # --------------------------------------------------------------------------------
-# Start of Source Code from: /home/ywatanabe/proj/scitex-code/src/scitex/nn/_Wavelet.py
 # --------------------------------------------------------------------------------
 # #!/usr/bin/env python3
 # # -*- coding: utf-8 -*-
-# # Time-stamp: "2024-11-03 07:17:26 (ywatanabe)"
 # # File: ./scitex_repo/src/scitex/nn/_Wavelet.py
 #
 # #!/usr/bin/env python3
 # # -*- coding: utf-8 -*-
-# # Time-stamp: "2024-05-30 11:04:45 (ywatanabe)"
 #
 #
 # import scitex
@@ -956,5 +952,4 @@ if __name__ == "__main__":
 # # EOF
 
 # --------------------------------------------------------------------------------
-# End of Source Code from: /home/ywatanabe/proj/scitex-code/src/scitex/nn/_Wavelet.py
 # --------------------------------------------------------------------------------
