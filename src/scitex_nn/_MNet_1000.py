@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# Time-stamp: "2023-05-04 16:54:55 (ywatanabe)"
 
 #!/usr/bin/env python
 

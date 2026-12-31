@@ -456,11 +456,9 @@ if __name__ == "__main__":
     pytest.main([os.path.abspath(__file__)])
 
 # --------------------------------------------------------------------------------
-# Start of Source Code from: /home/ywatanabe/proj/scitex-code/src/scitex/nn/_DropoutChannels.py
 # --------------------------------------------------------------------------------
 # #!/usr/bin/env python3
 # # -*- coding: utf-8 -*-
-# # Time-stamp: "2023-05-04 21:50:22 (ywatanabe)"
 #
 # import torch
 # import torch.nn as nn
@@ -510,5 +508,4 @@ if __name__ == "__main__":
 #     # summary(sb, x, s)
 
 # --------------------------------------------------------------------------------
-# End of Source Code from: /home/ywatanabe/proj/scitex-code/src/scitex/nn/_DropoutChannels.py
 # --------------------------------------------------------------------------------

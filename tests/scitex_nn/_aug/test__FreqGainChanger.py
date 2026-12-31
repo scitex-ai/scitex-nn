@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# Time-stamp: "2025-01-06 (ywatanabe)"
 # File: tests/scitex/nn/test__FreqGainChanger.py
 
 """Test suite for FreqGainChanger module.

@@ -23,3 +23,6 @@ logs/
 *.log
 .DS_Store
 .worktrees/
+.ipynb_checkpoints/
+/tests/from_umbrella.tar.gz
+/GITIGNORED/

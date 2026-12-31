@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# Time-stamp: "2025-01-06 (ywatanabe)"
 # File: tests/scitex/nn/test__Spectrogram.py
 
 """Comprehensive test suite for Spectrogram module.
@@ -818,11 +817,9 @@ if __name__ == "__main__":
     pytest.main([os.path.abspath(__file__)])
 
 # --------------------------------------------------------------------------------
-# Start of Source Code from: /home/ywatanabe/proj/scitex-code/src/scitex/nn/_Spectrogram.py
 # --------------------------------------------------------------------------------
 # #!/usr/bin/env python3
 # # -*- coding: utf-8 -*-
-# # Time-stamp: "2024-04-02 09:21:12 (ywatanabe)"
 #
 # import torch
 # import torch.nn as nn
@@ -992,5 +989,4 @@ if __name__ == "__main__":
 #     plt.show()
 
 # --------------------------------------------------------------------------------
-# End of Source Code from: /home/ywatanabe/proj/scitex-code/src/scitex/nn/_Spectrogram.py
 # --------------------------------------------------------------------------------

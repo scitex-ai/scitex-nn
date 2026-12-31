@@ -1,3 +1,6 @@
+import subprocess
+import sys
+
 import pytest
 
 # Required for this module
@@ -5,12 +8,23 @@ pytest.importorskip("torch")
 
 import numpy as np
 import torch
-from _cuda import CUDA_RUNS_KERNELS
 import torch.nn as nn
 import torch.nn.functional as F
+from _cuda import CUDA_RUNS_KERNELS
 
 # Import the module to test
 from scitex_nn import ChannelGainChanger
+
+
+def test_channel_gain_changer_demo_prints_output_shape():
+    # Arrange
+    module = ChannelGainChanger.__module__
+    # Act
+    result = subprocess.run(
+        [sys.executable, "-m", module], capture_output=True, check=True, text=True
+    )
+    # Assert
+    assert "torch.Size([16, 360, 1000])" in result.stdout
 
 
 class TestChannelGainChanger:
@@ -564,11 +578,9 @@ if __name__ == "__main__":
     pytest.main([os.path.abspath(__file__)])
 
 # --------------------------------------------------------------------------------
-# Start of Source Code from: /home/ywatanabe/proj/scitex-code/src/scitex/nn/_ChannelGainChanger.py
 # --------------------------------------------------------------------------------
 # #!/usr/bin/env python3
 # # -*- coding: utf-8 -*-
-# # Time-stamp: "2023-04-23 11:02:45 (ywatanabe)"
 #
 # import torch
 # import torch.nn as nn
@@ -612,5 +624,4 @@ if __name__ == "__main__":
 #     # summary(sb, x, s)
 
 # --------------------------------------------------------------------------------
-# End of Source Code from: /home/ywatanabe/proj/scitex-code/src/scitex/nn/_ChannelGainChanger.py
 # --------------------------------------------------------------------------------

@@ -1,6 +1,4 @@
 #!/usr/bin/env python3
-# Time-stamp: "2025-01-06 (ywatanabe)"
-# /data/gpfs/projects/punim2354/ywatanabe/.claude-worktree/scitex_repo/tests/scitex/nn/test__MNet_1000.py
 
 """Comprehensive test suite for MNet1000 neural network architecture."""
 
@@ -563,11 +561,9 @@ if __name__ == "__main__":
     pytest.main([os.path.abspath(__file__)])
 
 # --------------------------------------------------------------------------------
-# Start of Source Code from: /home/ywatanabe/proj/scitex-code/src/scitex/nn/_MNet_1000.py
 # --------------------------------------------------------------------------------
 # #!/usr/bin/env python3
 # # -*- coding: utf-8 -*-
-# # Time-stamp: "2023-05-04 16:54:55 (ywatanabe)"
 #
 # #!/usr/bin/env python
 #
@@ -724,5 +720,4 @@ if __name__ == "__main__":
 # MNet_1000 = MNet1000  # Deprecated: use MNet1000 instead
 
 # --------------------------------------------------------------------------------
-# End of Source Code from: /home/ywatanabe/proj/scitex-code/src/scitex/nn/_MNet_1000.py
 # --------------------------------------------------------------------------------

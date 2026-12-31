@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# Time-stamp: "2024-04-02 09:21:12 (ywatanabe)"
 
 import matplotlib.pyplot as plt
 import numpy as np

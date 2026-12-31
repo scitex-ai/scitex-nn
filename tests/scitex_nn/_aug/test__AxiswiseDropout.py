@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# Time-stamp: "2025-05-31 21:55:00 (ywatanabe)"
 # File: tests/scitex/nn/test__AxiswiseDropout.py
 
 """
@@ -640,11 +639,9 @@ if __name__ == "__main__":
     pytest.main([os.path.abspath(__file__)])
 
 # --------------------------------------------------------------------------------
-# Start of Source Code from: /home/ywatanabe/proj/scitex-code/src/scitex/nn/_AxiswiseDropout.py
 # --------------------------------------------------------------------------------
 # #!/usr/bin/env python3
 # # -*- coding: utf-8 -*-
-# # Time-stamp: "2024-03-30 07:27:27 (ywatanabe)"
 #
 # import torch
 # import torch.nn as nn
@@ -671,5 +668,4 @@ if __name__ == "__main__":
 #         return x
 
 # --------------------------------------------------------------------------------
-# End of Source Code from: /home/ywatanabe/proj/scitex-code/src/scitex/nn/_AxiswiseDropout.py
 # --------------------------------------------------------------------------------

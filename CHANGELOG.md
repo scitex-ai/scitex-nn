@@ -7,17 +7,12 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
-### Fixed
+## [0.1.17] - 2027-01-01
 
-- `pyproject.toml`: the linter's table holds only the linter's settings. A stray list of
-  requirements stood in it; the real one is in the `dev` extra.
-- The release job runs on every runner. Before, it stopped on all runners outside the
-  university cluster, because it made its scratch folder under `/data/gpfs`. It now
-  uses the folder of the job and checks the image against its known digest.
-- Running the tests no longer writes a `.pth` file into the site-packages of the
-  environment. That file stayed there afterwards, and every start of Python printed
-  an error where `coverage` was not installed. Child processes are now measured by
-  coverage's own setting in `pyproject.toml`.
+- Ship the HTML API documentation with the package for offline use.
+- Fix the channel gain demo and the linter configuration.
+- Use subprocess coverage so tests leave site-packages untouched.
+- Skip GPU tests on systems where Torch cannot run CUDA kernels.
 
 ## [0.1.13]
 
