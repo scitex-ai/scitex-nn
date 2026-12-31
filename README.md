@@ -66,7 +66,7 @@ It prints:
 Output samples: 2
 ```
 
-Tested with 0.1.16.
+Tested with 0.1.17.
 
 ## 2 Interfaces
 
