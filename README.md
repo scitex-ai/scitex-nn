@@ -41,6 +41,33 @@ Requires Python >= 3.9.
 pip install scitex-nn
 ```
 
+## Quick Start
+
+Apply the Hilbert transform to four invented samples. The example shows the length of the returned representation.
+
+```bash
+pip install scitex-nn
+```
+
+Copy this into `example.py` and run `python example.py`.
+
+```python
+import torch
+from scitex_nn import Hilbert
+
+signal = torch.tensor([0.0, 1.0, 0.0, -1.0])
+transformed = Hilbert(seq_len=4, dim=-1)(signal)
+print(f"Output samples: {transformed.shape[-1]}")
+```
+
+It prints:
+
+```text
+Output samples: 2
+```
+
+Tested with 0.1.16.
+
 ## 2 Interfaces
 
 <details open>
