@@ -46,7 +46,9 @@ except ImportError:
             - window_size // 2
         )
         cutoff_b = cutoff.unsqueeze(-1)
-        ir = 2 * cutoff_b * torch.sinc(2 * cutoff_b * n)
+        # ``cutoff`` is a fraction of Nyquist, so the ideal response is
+        # ``c * sinc(c * n)``; a factor of 2 would double the cutoff.
+        ir = cutoff_b * torch.sinc(cutoff_b * n)
         denom = max(window_size - 1, 1)
         window = 0.5 * (
             1
@@ -115,7 +117,7 @@ def build_bandpass_filters(sig_len, fs, pha_mids, amp_mids, cycle):
         # lowpass filters
         irs_ll = sinc_impulse_response(lows_hz / nyq, window_size=order)
         irs_hh = sinc_impulse_response(highs_hz / nyq, window_size=order)
-        irs = irs_ll - irs_hh
+        irs = irs_hh - irs_ll
         return irs
 
     # Main

@@ -7,6 +7,11 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.1.18] - 2027-01-01
+
+- Fix `DifferentiableBandPassFilter` with torchaudio 2.x: the band sat at twice
+  the stated frequency. The output is also no longer inverted in sign.
+
 ## [0.1.17] - 2027-01-01
 
 - Ship the HTML API documentation with the package for offline use.
