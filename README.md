@@ -98,6 +98,21 @@ model = nn.BNet(...)
 
 </details>
 
+### Reproduce the EEG film
+
+From a clone of this repository, run:
+
+```bash
+python -m pip install scitex-nn==0.1.18 opencv-python-headless
+python examples/17_eeg_film/run.py --output eeg-film
+```
+
+Install FFmpeg with `libx264` and Noto Sans CJK JP Bold for the film's Japanese labels. The script finds the font through `fc-match` or accepts `--font /path/to/font.ttc`.
+
+Open `eeg-film/waves.mp4` for the moving EEG from the film and `eeg-film/evaluation.html` for the comparison. The first run downloads and caches both resting recordings for all 109 people from [PhysioNet EEG Motor Movement/Imagery Dataset v1.0.0](https://doi.org/10.13026/C28G6P) (ODC-BY 1.0). It runs on CPU and needs roughly 160 MB of disk space for the cache and outputs.
+
+The film's run used PyTorch 2.16.0 and torchaudio 2.11.1. It learned on 80 people and evaluated one-second windows from 29 different people. The filter center moved from 40 Hz to 10.973 Hz, and 2,473 of 3,480 windows were correct (71.1%, compared with 50% for guessing). The version fields in `eeg-film/results.json` are `scitex_nn`, `torch`, and `torchaudio`. The same report records the split, filter trajectory, and counts. Numerical results can vary with the PyTorch and torchaudio build.
+
 ## Gallery
 
 Each notebook is self-contained — clone, open, run cell-by-cell. Cell
